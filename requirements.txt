@@ -1,0 +1,11 @@
+pandas==2.1.4
+kafka-python==2.0.2
+python-dateutil==2.8.2
+pydantic==2.5.3
+schedule==1.2.0
+pyyaml==6.0.1
+sqlalchemy==2.0.23
+numpy==1.26.3
+pyarrow==14.0.2
+fastparquet==2023.10.1
+

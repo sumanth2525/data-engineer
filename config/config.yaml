@@ -1,0 +1,38 @@
+# Data Engineering Project Configuration
+
+streaming:
+  batch_size: 100
+  window_size_seconds: 60
+  max_late_arrival_minutes: 15
+  
+data_quality:
+  required_fields:
+    - user_id
+    - timestamp
+    - event_type
+  validation_rules:
+    user_id:
+      type: str
+      min_length: 1
+    timestamp:
+      type: datetime
+    amount:
+      min: 0
+      max: 1000000
+  
+processing:
+  retry_attempts: 3
+  retry_delay_seconds: 5
+  max_processing_time_seconds: 30
+  
+storage:
+  database_path: "data/processed/events.db"
+  raw_data_path: "data/raw"
+  processed_data_path: "data/processed"
+  error_data_path: "data/errors"
+  
+monitoring:
+  log_level: "INFO"
+  log_file: "monitoring/logs/pipeline.log"
+  metrics_file: "monitoring/metrics/metrics.json"
+
